@@ -1,0 +1,218 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "base_url": "https://api.anthropic.com",
+  "created_at": "2026-05-14T17:01:03.368490+00:00",
+  "phases": [
+    {
+      "phase_id": 1,
+      "phase_name": "阶段1: 非流式指纹",
+      "status": "error",
+      "checks": [
+        {
+          "key": "request",
+          "label": "请求",
+          "status": "error",
+          "expected": null,
+          "actual": null,
+          "detail": "status 400: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Cb2pW8ZSpNza1moGpiXjZ'}"
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 978.3,
+      "error": "{'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Cb2pW8ZSpNza1moGpiXjZ'}"
+    },
+    {
+      "phase_id": 2,
+      "phase_name": "阶段2: 流式指纹",
+      "status": "error",
+      "checks": [
+        {
+          "key": "stream",
+          "label": "流式请求",
+          "status": "error",
+          "expected": null,
+          "actual": null,
+          "detail": "status 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Cb2pWCs9nmj5PmmXfjR2x\"}"
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 1125.7,
+      "error": "status 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Cb2pWCs9nmj5PmmXfjR2x\"}"
+    },
+    {
+      "phase_id": 3,
+      "phase_name": "阶段3: 缓存行为",
+      "status": "fail",
+      "checks": [
+        {
+          "key": "strict_check",
+          "label": "严格校验",
+          "status": "fail",
+          "expected": null,
+          "actual": null,
+          "detail": null
+        },
+        {
+          "key": "conclusion",
+          "label": "结论",
+          "status": "fail",
+          "expected": null,
+          "actual": "缓存不可用",
+          "detail": null
+        },
+        {
+          "key": "no_cache_avg",
+          "label": "无缓存均值",
+          "status": "pass",
+          "expected": null,
+          "actual": "0.82s",
+          "detail": null
+        },
+        {
+          "key": "with_cache_avg",
+          "label": "有缓存均值",
+          "status": "pass",
+          "expected": null,
+          "actual": "1.11s",
+          "detail": null
+        }
+      ],
+      "cache_steps": [
+        {
+          "name": "create",
+          "cache_creation": 0,
+          "cache_read": 0,
+          "input_tokens": 0,
+          "time_ms": 893.2,
+          "status": "fail"
+        },
+        {
+          "name": "no_cache_1",
+          "cache_creation": 0,
+          "cache_read": 0,
+          "input_tokens": 0,
+          "time_ms": 806.4,
+          "status": "fail"
+        },
+        {
+          "name": "no_cache_2",
+          "cache_creation": 0,
+          "cache_read": 0,
+          "input_tokens": 0,
+          "time_ms": 839.7,
+          "status": "fail"
+        },
+        {
+          "name": "with_cache_1",
+          "cache_creation": 0,
+          "cache_read": 0,
+          "input_tokens": 0,
+          "time_ms": 878.8,
+          "status": "fail"
+        },
+        {
+          "name": "with_cache_2",
+          "cache_creation": 0,
+          "cache_read": 0,
+          "input_tokens": 0,
+          "time_ms": 1344.2,
+          "status": "fail"
+        }
+      ],
+      "event_sequence": null,
+      "timing_ms": 4762.5,
+      "error": null
+    },
+    {
+      "phase_id": 4,
+      "phase_name": "阶段4: Token 精度",
+      "status": "error",
+      "checks": [
+        {
+          "key": "request",
+          "label": "请求",
+          "status": "error",
+          "expected": null,
+          "actual": null,
+          "detail": "{'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Cb2pWeAfth4BUdBU4H98y'}"
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 1028.1,
+      "error": "{'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Cb2pWeAfth4BUdBU4H98y'}"
+    },
+    {
+      "phase_id": 7,
+      "phase_name": "视觉能力",
+      "status": "fail",
+      "checks": [
+        {
+          "key": "vision_test",
+          "label": "测试结果",
+          "status": "fail",
+          "expected": null,
+          "actual": null,
+          "detail": "{'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Cb2pWhwdTh3oxrevHHuhM'}"
+        },
+        {
+          "key": "error_detail",
+          "label": "错误",
+          "status": "fail",
+          "expected": null,
+          "actual": "status 400: {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too ",
+          "detail": null
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 855.0,
+      "error": null
+    },
+    {
+      "phase_id": 8,
+      "phase_name": "内置 Web Search",
+      "status": "fail",
+      "checks": [
+        {
+          "key": "websearch_test",
+          "label": "测试结果",
+          "status": "fail",
+          "expected": null,
+          "actual": null,
+          "detail": "status 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Cb2pWmqncbzGwaVA9QStr\"}"
+        },
+        {
+          "key": "server_tool_use",
+          "label": "server_tool_use",
+          "status": "fail",
+          "expected": null,
+          "actual": null,
+          "detail": null
+        },
+        {
+          "key": "web_search_tool_result",
+          "label": "web_search_tool_result",
+          "status": "fail",
+          "expected": null,
+          "actual": null,
+          "detail": null
+        },
+        {
+          "key": "error_detail",
+          "label": "错误",
+          "status": "fail",
+          "expected": null,
+          "actual": "status 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go t",
+          "detail": null
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 958.6,
+      "error": null
+    }
+  ]
+}

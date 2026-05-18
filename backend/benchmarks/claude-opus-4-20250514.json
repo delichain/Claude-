@@ -1,0 +1,277 @@
+{
+  "model": "claude-opus-4-20250514",
+  "base_url": "https://api.anthropic.com",
+  "created_at": "2026-05-14T17:00:53.658515+00:00",
+  "phases": [
+    {
+      "phase_id": 1,
+      "phase_name": "阶段1: 非流式指纹",
+      "status": "pass",
+      "checks": [
+        {
+          "key": "message_id",
+          "label": "Message ID",
+          "status": "pass",
+          "expected": null,
+          "actual": "msg_01KLunGEqnC87xkJySWkbq67",
+          "detail": null
+        },
+        {
+          "key": "service_tier",
+          "label": "service_tier",
+          "status": "pass",
+          "expected": "standard",
+          "actual": "standard",
+          "detail": null
+        },
+        {
+          "key": "inference_geo",
+          "label": "inference_geo",
+          "status": "pass",
+          "expected": null,
+          "actual": "not_available",
+          "detail": null
+        },
+        {
+          "key": "bedrock_id",
+          "label": "Bedrock ID",
+          "status": "pass",
+          "expected": null,
+          "actual": "无",
+          "detail": null
+        },
+        {
+          "key": "tool_use",
+          "label": "工具调用",
+          "status": "pass",
+          "expected": null,
+          "actual": null,
+          "detail": null
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 5827.6,
+      "error": null
+    },
+    {
+      "phase_id": 2,
+      "phase_name": "阶段2: 流式指纹",
+      "status": "pass",
+      "checks": [
+        {
+          "key": "bedrock_metrics",
+          "label": "Bedrock Metrics",
+          "status": "pass",
+          "expected": null,
+          "actual": "无",
+          "detail": null
+        },
+        {
+          "key": "service_tier",
+          "label": "service_tier",
+          "status": "pass",
+          "expected": "standard",
+          "actual": "standard",
+          "detail": null
+        },
+        {
+          "key": "event_order",
+          "label": "事件顺序",
+          "status": "pass",
+          "expected": "message_start → content_block_start → content_block_delta → content_block_stop → message_delta → message_stop",
+          "actual": "message_start → content_block_start → content_block_delta → content_block_stop → message_delta → message_stop",
+          "detail": null
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": "message_start → content_block_start → content_block_delta → content_block_stop → message_delta → message_stop",
+      "timing_ms": 2454.5,
+      "error": null
+    },
+    {
+      "phase_id": 3,
+      "phase_name": "阶段3: 缓存行为",
+      "status": "pass",
+      "checks": [
+        {
+          "key": "strict_check",
+          "label": "严格校验",
+          "status": "pass",
+          "expected": null,
+          "actual": null,
+          "detail": null
+        },
+        {
+          "key": "conclusion",
+          "label": "结论",
+          "status": "pass",
+          "expected": null,
+          "actual": "缓存可用（3/5，命中）",
+          "detail": null
+        },
+        {
+          "key": "no_cache_avg",
+          "label": "无缓存均值",
+          "status": "pass",
+          "expected": null,
+          "actual": "2.86s",
+          "detail": null
+        },
+        {
+          "key": "with_cache_avg",
+          "label": "有缓存均值",
+          "status": "pass",
+          "expected": null,
+          "actual": "2.83s",
+          "detail": null
+        }
+      ],
+      "cache_steps": [
+        {
+          "name": "create",
+          "cache_creation": 2663,
+          "cache_read": 0,
+          "input_tokens": 3,
+          "time_ms": 2872.7,
+          "status": "pass"
+        },
+        {
+          "name": "no_cache_1",
+          "cache_creation": 0,
+          "cache_read": 0,
+          "input_tokens": 2666,
+          "time_ms": 2862.9,
+          "status": "fail"
+        },
+        {
+          "name": "no_cache_2",
+          "cache_creation": 0,
+          "cache_read": 0,
+          "input_tokens": 2666,
+          "time_ms": 2851.7,
+          "status": "fail"
+        },
+        {
+          "name": "with_cache_1",
+          "cache_creation": 0,
+          "cache_read": 2663,
+          "input_tokens": 3,
+          "time_ms": 3086.0,
+          "status": "pass"
+        },
+        {
+          "name": "with_cache_2",
+          "cache_creation": 0,
+          "cache_read": 2663,
+          "input_tokens": 3,
+          "time_ms": 2582.5,
+          "status": "pass"
+        }
+      ],
+      "event_sequence": null,
+      "timing_ms": 14256.0,
+      "error": null
+    },
+    {
+      "phase_id": 4,
+      "phase_name": "阶段4: Token 精度",
+      "status": "pass",
+      "checks": [
+        {
+          "key": "input_tokens",
+          "label": "input_tokens (hi)",
+          "status": "pass",
+          "expected": null,
+          "actual": "8",
+          "detail": null
+        },
+        {
+          "key": "anomaly",
+          "label": "异常",
+          "status": "pass",
+          "expected": null,
+          "actual": "否",
+          "detail": null
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 2743.8,
+      "error": null
+    },
+    {
+      "phase_id": 6,
+      "phase_name": "阶段6: 1M上下文支持测试",
+      "status": "pass",
+      "checks": [
+        {
+          "key": "context_test",
+          "label": "测试结果",
+          "status": "pass",
+          "expected": null,
+          "actual": "通过",
+          "detail": null
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 8196.5,
+      "error": null
+    },
+    {
+      "phase_id": 7,
+      "phase_name": "视觉能力",
+      "status": "pass",
+      "checks": [
+        {
+          "key": "vision_test",
+          "label": "测试结果",
+          "status": "pass",
+          "expected": null,
+          "actual": "通过",
+          "detail": null
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 2350.3,
+      "error": null
+    },
+    {
+      "phase_id": 8,
+      "phase_name": "内置 Web Search",
+      "status": "pass",
+      "checks": [
+        {
+          "key": "websearch_test",
+          "label": "测试结果",
+          "status": "pass",
+          "expected": null,
+          "actual": "通过",
+          "detail": null
+        },
+        {
+          "key": "server_tool_use",
+          "label": "server_tool_use",
+          "status": "pass",
+          "expected": null,
+          "actual": null,
+          "detail": null
+        },
+        {
+          "key": "web_search_tool_result",
+          "label": "web_search_tool_result",
+          "status": "pass",
+          "expected": null,
+          "actual": null,
+          "detail": null
+        }
+      ],
+      "cache_steps": null,
+      "event_sequence": null,
+      "timing_ms": 12715.9,
+      "error": null
+    }
+  ]
+}

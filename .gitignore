@@ -1,0 +1,15 @@
+# Python
+.venv/
+.venv311/
+__pycache__/
+*.pyc
+*.pyo
+
+# Node
+node_modules/
+dist/
+
+# IDE / OS
+.DS_Store
+.pytest_cache/
+*.tmp
